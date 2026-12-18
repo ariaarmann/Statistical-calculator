@@ -12,12 +12,11 @@ double average(const double *array, int size);
 double median(double *array, int size);
 double *mode(double *array, int size);
 double varianse(double *array, int size);
-double standard_deviation(const double *array, int size);
-double CV(const double *array, int size);
+double standard_deviation(double *array, int size);
+double CV(double *array, int size);
 double max(const double *array, int size);
 double min(const double *array, int size);
-double duplicate_count(double *array);
-double num_count(double *array);
+
 
 int main()
 {
@@ -52,16 +51,16 @@ int main()
     // for (int i = 0; i < array_count; i++)
     //     printf("%lf\n", sorted_array[i]);
 
-    printf("The median of entered numbers is: %lf\n", median(array, array_count));
+    printf("The median of the entered numbers is: %lf\n", median(array, array_count));
     
     // for modes
     double *modes = mode(array, array_count);
     if (modes == NULL)
-    printf("There is no mode!");
+    printf("The entered numbers have no mode.\n");
     
     else
     {
-        printf("Mode(s):");
+        printf("The mode(s) of the entered number :");
         int array_size_modes = modes[0];
         for (int i = 1; i < array_size_modes; i++)
         {
@@ -71,7 +70,12 @@ int main()
             printf(" %lf ,", modes[i]);
         }
     }
-    printf("The populational variance of entered numbers is: %lf\n", varianse(array, array_count));
+    printf("\n");
+    printf("The populational variance of the entered numbers is: %lf\n", varianse(array, array_count));
+    printf("The standard deviation of the entered numbers is: %lf\n", standard_deviation(array, array_count));
+    printf("The coefficient of variation(CV) of the entered numbers is: %lf\n", CV(array, array_count));
+    printf("The maximum of the entered numbers is: %lf\n", max(array, array_count));
+    printf("The minimum of the entered numbers is: %lf\n", min(array, array_count));
     return 0;
 }
 
@@ -219,16 +223,6 @@ int repeat(double *array, int size, double number)
     return repeat;
 }
 
-double max(const double *array, int size)
-{
-    double max = array[0];
-    for (int i = 0; i < size; i++)
-    {
-        if (array[i] > max)
-            max = array[i];
-    }
-    return max;
-}
 
 double varianse(double *array, int size)
 {
@@ -242,4 +236,37 @@ double varianse(double *array, int size)
     }
     double variance = sum_of_powered/(double) size;
     return variance;
+}
+double standard_deviation(double *array, int size)
+{
+    double varianse_ = varianse(array , size);
+    double standard_deviation = sqrt(varianse_);
+    return standard_deviation;
+}
+double CV(double *array, int size)
+{
+    double standard_deviation_ = standard_deviation(array , size);
+    double average_ = average(array , size);
+    double CV = standard_deviation_/average_;
+    return CV;
+}
+double max(const double *array, int size)
+{
+    double max = array[0];
+    for (int i = 0; i < size; i++)
+    {
+        if (array[i] > max)
+            max = array[i];
+    }
+    return max;
+}
+double min(const double *array, int size)
+{
+    double min = array[0];
+    for (int i = 0; i < size; i++)
+    {
+        if (array[i] < min)
+            min = array[i];
+    }
+    return min;
 }
