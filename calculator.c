@@ -1,23 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <conio.h> //for the menu!
+
 // Prototypes
 double *array_get();
 int array_size(double *array);
+double *sort(double *array, int size);
+int repeat(double *array, int size, double number);
 double average(const double *array, int size);
-double median(const double *array, int size);
-double mode(const double *array, int size);
+double median(double *array, int size);
+double *mode(double *array, int size);
 double varianse(const double *array, int size);
 double standard_deviation(const double *array, int size);
 double CV(const double *array, int size);
 double max(const double *array, int size);
 double min(const double *array, int size);
-
 double duplicate_count(double *array);
 double num_count(double *array);
 
 int main()
 {
-    // double my_arr[] = {1, 5, 3, 5, 8, 7, 9, 10, 12, 35, 51, 25, 74, 30, 12, 3, 2, 5, 8, 6, 4};
 
     // this pointer gets the array.
     double *ptr_array = array_get();
@@ -26,10 +28,12 @@ int main()
         printf("Input error!\n");
         return 1;
     }
+
     // count of elements!
     int array_count = array_size(ptr_array);
-    if(array_count == 0)
+    if (array_count == 0)
         return 1;
+
     // IT'S OUR ARRAY!!!!
     double array[array_count];
     for (int i = 0; i < array_count; i++)
@@ -39,15 +43,40 @@ int main()
 
     free(ptr_array);
 
-    for (int i = 0; i < array_count; i++)
-        printf("%lf\n", array[i]);
+    // beginnig!
+    printf("The average of entered numbers is: %lf\n", average(array, array_count));
+    // printing the listl
+    
+    // double *sorted_array = sort(array, array_count);
+    // for (int i = 0; i < array_count; i++)
+    //     printf("%lf\n", sorted_array[i]);
+
+    printf("The median of entered numbers is: %lf\n", median(array, array_count));
+
+    // for modes
+    double *modes = mode(array, array_count);
+    if (modes == NULL)
+        printf("There is no mode!");
+
+    else
+    printf("Mode(s):");
+    {
+        int array_size_modes = modes[0];
+        for (int i = 1; i < array_size_modes; i++)
+        {
+            if (i == array_size_modes - 1)
+                printf(" %lf", modes[i]);
+            else
+                printf(" %lf ,", modes[i]);
+        }
+    }
     return 0;
 }
 
 // gets the elements from theclient and pass them as a pointer to array.
 double *array_get()
 {
-    printf("Enter your numbers (SEPERATED BY COMMA): \n");
+    printf("Enter your numbers (SEPERATED BY SPACE): \n");
 
     // static double array[1000];
 
@@ -78,10 +107,123 @@ int array_size(double *array)
     {
         if (array[i] == 0.001)
         {
-            count = i;
             break;
         }
-        
+        count += 1;
     }
     return count;
+}
+
+// THis function will sorn the elements from lower to bigger.
+double *sort(double *array, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = i; j < size; j++)
+        {
+            if (array[i] > array[j])
+            {
+                double tmp = array[i];
+                array[i] = array[j];
+                array[j] = tmp;
+            }
+        }
+    }
+    return array;
+}
+
+// average
+double average(const double *array, int size)
+{
+    double sum = 0;
+    for (int i = 0; i < size; i++)
+    {
+        sum += array[i];
+    }
+    double average = sum / (double)size;
+    return average;
+}
+double median(double *array, int size)
+{
+    double *sortet_array = sort(array, size);
+    double median = 0;
+    if (size % 2 == 0)
+    {
+        median = (sortet_array[(size / 2) - 1] + sortet_array[(size / 2)]) / 2;
+    }
+    else
+    {
+        median = sortet_array[((size + 1) / 2) - 1];
+    }
+    return median;
+}
+double *mode(double *array, int size)
+{
+
+    double repeat_array[size];
+    for (int i = 0; i < size; i++)
+    {
+        repeat_array[i] = repeat(array, size, array[i]);
+    }
+    double max_repeat = max(repeat_array, size);
+    int repeat_max_repeat = repeat(repeat_array, size, max_repeat);
+    // static double mode[repeat_max_repeat];
+    double *mode = malloc((repeat_max_repeat + 1) * sizeof(double));
+    if (repeat_max_repeat == size)
+    {
+
+        return NULL;
+    }
+    int mode_count = 1;
+    for (int i = 0; i < size; i++)
+    {
+        if (repeat(array, size, array[i]) == max_repeat)
+        {
+            mode[mode_count] = array[i];
+            mode_count += 1;
+        }
+    }
+
+    for (int i = 1; i < mode_count; i++) // removes the repeatitions by shifting left the right side elements.
+    {
+        for (int j = i + 1; j < mode_count;)
+        {
+            if (mode[i] == mode[j])
+            {
+                for (int k = j; k < mode_count - 1; k++)
+                {
+                    mode[k] = mode[k + 1];
+                }
+                mode_count--;
+            }
+            else
+                j++;
+        }
+    }
+
+    // printf("\n\nMOODE COUNT : %d\n\n", mode_count);
+    mode[0] = (double)mode_count; // puting the size of array in the first indesx :)
+    return mode;
+}
+
+int repeat(double *array, int size, double number)
+{
+    int repeat = 0;
+    for (int i = 0; i < size; i++)
+    {
+        if (array[i] == number)
+            repeat += 1;
+    }
+    return repeat;
+}
+
+double max(const double *array, int size)
+{
+    double max = array[0];
+    for (int i = 0; i < size; i++)
+    {
+        if (array[i] > max)
+            max = array[i];
+    }
+    return max;
 }
