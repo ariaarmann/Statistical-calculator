@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include <conio.h> //for the menu!
 
 // Prototypes
@@ -10,7 +11,7 @@ int repeat(double *array, int size, double number);
 double average(const double *array, int size);
 double median(double *array, int size);
 double *mode(double *array, int size);
-double varianse(const double *array, int size);
+double varianse(double *array, int size);
 double standard_deviation(const double *array, int size);
 double CV(const double *array, int size);
 double max(const double *array, int size);
@@ -52,24 +53,25 @@ int main()
     //     printf("%lf\n", sorted_array[i]);
 
     printf("The median of entered numbers is: %lf\n", median(array, array_count));
-
+    
     // for modes
     double *modes = mode(array, array_count);
     if (modes == NULL)
-        printf("There is no mode!");
-
+    printf("There is no mode!");
+    
     else
-    printf("Mode(s):");
     {
+        printf("Mode(s):");
         int array_size_modes = modes[0];
         for (int i = 1; i < array_size_modes; i++)
         {
             if (i == array_size_modes - 1)
-                printf(" %lf", modes[i]);
+            printf(" %lf", modes[i]);
             else
-                printf(" %lf ,", modes[i]);
+            printf(" %lf ,", modes[i]);
         }
     }
+    printf("The populational variance of entered numbers is: %lf\n", varianse(array, array_count));
     return 0;
 }
 
@@ -226,4 +228,18 @@ double max(const double *array, int size)
             max = array[i];
     }
     return max;
+}
+
+double varianse(double *array, int size)
+{
+    double averages = average(array,size);
+    double sum_of_powered = 0;
+    for(int i =0 ; i < size ; i++)
+    {
+        double powered_distance_from_average = pow(fabs((array[i] - averages)) , 2); 
+        sum_of_powered += powered_distance_from_average;
+        // printf("%lf\n", powered_distance_from_average);
+    }
+    double variance = sum_of_powered/(double) size;
+    return variance;
 }
