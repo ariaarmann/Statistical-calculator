@@ -185,40 +185,6 @@ int main()
             return 0;
         }
     } while (_switch != 0);
-
-    // beginnig!
-    printf("The average of entered numbers is: %lf\n", average(array, array_count));
-    // printing the listl
-
-    // double *sorted_array = sort(array, array_count);
-    // for (int i = 0; i < array_count; i++)
-    //     printf("%lf\n", sorted_array[i]);
-
-    printf("The median of the entered numbers is: %lf\n", median(array, array_count));
-
-    // for modes
-    double *modes = mode(array, array_count);
-    if (modes == NULL)
-        printf("The entered numbers have no mode.\n");
-
-    else
-    {
-        printf("The mode(s) of the entered number :");
-        int array_size_modes = modes[0];
-        for (int i = 1; i < array_size_modes; i++)
-        {
-            if (i == array_size_modes - 1)
-                printf(" %lf", modes[i]);
-            else
-                printf(" %lf ,", modes[i]);
-        }
-    }
-    printf("\n");
-    printf("The populational variance of the entered numbers is: %lf\n", varianse(array, array_count));
-    printf("The standard deviation of the entered numbers is: %lf\n", standard_deviation(array, array_count));
-    printf("The coefficient of variation(CV) of the entered numbers is: %lf\n", CV(array, array_count));
-    printf("The maximum of the entered numbers is: %lf\n", max(array, array_count));
-    printf("The minimum of the entered numbers is: %lf\n", min(array, array_count));
     return 0;
 }
 int menu(void)
